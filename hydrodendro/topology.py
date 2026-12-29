@@ -18,7 +18,7 @@ import pandas as pd
 def downstream_index(hyriv_id: np.ndarray, next_down: np.ndarray) -> np.ndarray:
     """Row index of each reach's downstream neighbour, or -1 at an outlet."""
     pos = pd.Series(np.arange(len(hyriv_id), dtype=np.int64), index=hyriv_id)
-    nd = pos.reindex(next_down).to_numpy(dtype=np.float64)
+    nd = pos.reindex(next_down).to_numpy(dtype=np.float64, copy=True)
     nd[~np.isfinite(nd)] = -1.0
     return nd.astype(np.int64)
 
